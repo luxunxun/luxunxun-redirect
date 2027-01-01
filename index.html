@@ -42,6 +42,12 @@ h2 .no{font-family:ui-monospace,Menlo,monospace;font-size:.5em;color:var(--cyan)
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{position:relative;overflow:hidden;display:block;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:22px;padding:26px;text-decoration:none;color:var(--text);backdrop-filter:blur(18px);box-shadow:0 22px 55px rgba(0,0,0,.38);transform-style:preserve-3d;transition:border-color .3s,box-shadow .3s}
 .card:hover{border-color:rgba(165,243,252,.5);box-shadow:0 30px 70px rgba(0,0,0,.46),0 0 42px rgba(56,189,248,.16)}
+.card{--mx:50%;--my:50%;touch-action:pan-y;will-change:transform;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 22px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05)}
+.card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.16),rgba(255,255,255,.04) 42%,transparent 68%);opacity:0;transition:opacity .35s}
+.card.tilting::before{opacity:1}
+.manifest{position:relative;overflow:hidden}
+.manifest>*{position:relative;z-index:1}
+.dotwave{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
 .card>*{position:relative;z-index:1;transform:translateZ(24px)}
 .icon{font-size:27px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgba(8,13,28,.58);border:1px solid var(--line);border-radius:15px;margin-bottom:18px}
 .card b{display:block;font-size:17px;margin-bottom:8px}
@@ -169,7 +175,7 @@ footer a{color:#9db4df;text-decoration:none}
 </div></section>
 
 <section id="edge" class="reveal"><h2><span class="no">03</span>竞争力</h2>
-<div class="manifest"><p>别人交付功能，我交付<span style="color:var(--cyan)">长期运行的系统</span>；<br>别人追逐热点，我把热点变成<span style="color:var(--pink)">自己的基础设施</span>。</p><small>全栈交付 × AI Agent 放大 × 云原生编排 × 自动化运维——一个人，就是一支全天候团队。</small></div></section>
+<div class="manifest"><canvas class="dotwave" id="dotwave" aria-hidden="true"></canvas><p>别人交付功能，我交付<span style="color:var(--cyan)">长期运行的系统</span>；<br>别人追逐热点，我把热点变成<span style="color:var(--pink)">自己的基础设施</span>。</p><small>全栈交付 × AI Agent 放大 × 云原生编排 × 自动化运维——一个人，就是一支全天候团队。</small></div></section>
 
 <section id="skills" class="reveal"><h2><span class="no">04</span>技能</h2>
 <p class="lead">核心技术栈，源于真实系统的持续交付。从产线工控的严谨，到 AI Agent 的敏捷，技能的每一分都对应着上线运行的系统。</p>
@@ -262,20 +268,39 @@ footer a{color:#9db4df;text-decoration:none}
   /* ---------- 鼠标视差 + 卡片 3D 倾斜 ---------- */
   var panel = document.getElementById("panel");
   var targetX = 0, targetY = 0, curX = 0, curY = 0;
-  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+  if (!reduced) {
     window.addEventListener("pointermove", function(e){
       targetX = (e.clientX / window.innerWidth - .5) * 2;
       targetY = (e.clientY / window.innerHeight - .5) * 2;
     }, {passive:true});
+    /* 苹果风：倾斜跟随 + 松手弹簧果冻回弹（纯 JS 弹簧物理，无额外 CDN） */
     document.querySelectorAll(".tilt").forEach(function(card){
-      card.addEventListener("pointermove", function(e){
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - .5;
-        var y = (e.clientY - r.top) / r.height - .5;
-        card.style.transform =
-          "rotateY(" + (x * 11) + "deg) rotateX(" + (-y * 11) + "deg) translateY(-4px)";
-      });
-      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+      var st={rx:0,ry:0,sc:1,vrx:0,vry:0,vsc:0,trx:0,try_:0,tsc:1,raf:0,active:false};
+      function frame(){
+        var k=0.12,damp=0.72; /* 低阻尼 = 果冻过冲 */
+        st.vrx=(st.vrx+(st.trx-st.rx)*k)*damp; st.rx+=st.vrx;
+        st.vry=(st.vry+(st.try_-st.ry)*k)*damp; st.ry+=st.vry;
+        st.vsc=(st.vsc+(st.tsc-st.sc)*k)*damp; st.sc+=st.vsc;
+        card.style.transform="perspective(900px) rotateX("+st.rx.toFixed(2)+"deg) rotateY("+st.ry.toFixed(2)+"deg) scale("+st.sc.toFixed(3)+")";
+        var settled=Math.abs(st.trx-st.rx)<.02&&Math.abs(st.try_-st.ry)<.02&&Math.abs(st.tsc-st.sc)<.001&&Math.abs(st.vrx)<.02&&Math.abs(st.vry)<.02;
+        if(settled&&!st.active){card.style.transform="";card.classList.remove("tilting");st.raf=0;return;}
+        st.raf=requestAnimationFrame(frame);
+      }
+      function kick(){if(!st.raf)st.raf=requestAnimationFrame(frame);}
+      function track(e){
+        var r=card.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        st.try_=x*12; st.trx=-y*12; st.tsc=e.pointerType==="touch"?0.985:1.02;
+        card.style.setProperty("--mx",((x+.5)*100)+"%");
+        card.style.setProperty("--my",((y+.5)*100)+"%");
+        card.classList.add("tilting"); kick();
+      }
+      function release(){st.active=false;st.trx=0;st.try_=0;st.tsc=1;kick();}
+      card.addEventListener("pointerdown",function(e){st.active=true;track(e);},{passive:true});
+      card.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"||st.active)track(e);},{passive:true});
+      card.addEventListener("pointerup",release,{passive:true});
+      card.addEventListener("pointercancel",release,{passive:true});
+      card.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")release();},{passive:true});
     });
   }
 
@@ -567,6 +592,27 @@ function apply(lang){
 var cur="en";try{cur=localStorage.getItem("lang")||"en";}catch(e){}
 apply(cur);
 btn.addEventListener("click",function(){cur=(cur==="zh"?"en":"zh");apply(cur);location.reload();});
+})();
+</script>
+<script>
+(function(){"use strict";
+var cv=document.getElementById("dotwave");if(!cv)return;
+var ctx=cv.getContext("2d"),W=0,H=0,t=0,running=false,raf=0;
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function resize(){var r=cv.parentElement.getBoundingClientRect();var d=Math.min(window.devicePixelRatio||1,2);
+W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw();}
+function draw(){ctx.clearRect(0,0,W,H);var gap=26;
+for(var x=gap/2;x<W;x+=gap){for(var y=gap/2;y<H;y+=gap){
+var w=Math.sin(x*0.02+t)*Math.cos(y*0.03+t*0.8);
+var rad=1.1+Math.max(0,w)*1.7, a=0.10+Math.max(0,w)*0.30;
+ctx.beginPath();ctx.arc(x,y+w*4,rad,0,6.283);
+ctx.fillStyle="rgba(125,211,252,"+a.toFixed(3)+")";ctx.fill();}}}
+function loop(){t+=0.03;draw();if(running)raf=requestAnimationFrame(loop);}
+resize();window.addEventListener("resize",resize,{passive:true});
+if(!reduced&&"IntersectionObserver" in window){
+new IntersectionObserver(function(es){es.forEach(function(e){
+running=e.isIntersecting;if(running&&!raf)raf=requestAnimationFrame(loop);
+if(!running&&raf){cancelAnimationFrame(raf);raf=0;}});}).observe(cv);}
 })();
 </script>
 </body></html>
