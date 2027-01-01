@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luxunxun — Personal Page</title>
-<meta name="description" content="luxunxun — 独立开发者 · AI 工程与云原生架构">
+<meta name="description" content="luxunxun — Indie Developer · AI Engineering & Cloud Native">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#05070d;--text:#eef2ff;--muted:#94a3c4;--cyan:#22d3ee;--violet:#a78bfa;--pink:#f472b6;--mint:#6ee7c8;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.13)}
@@ -12,7 +12,7 @@ body{background:radial-gradient(1000px 560px at 85% -10%,rgba(124,58,237,.34),tr
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(3,5,10,.72) 100%)}
 nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;backdrop-filter:blur(16px);background:rgba(5,7,13,.55);border-bottom:1px solid var(--line)}
 nav .logo{font-family:ui-monospace,Menlo,monospace;font-weight:700}nav .logo span{color:var(--cyan)}
-nav .links{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+nav .links{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:#fff}#langBtn{margin-left:18px;background:var(--glass);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}#langBtn:hover{border-color:var(--cyan)}@media(max-width:760px){nav .links{display:none}}
 main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:0 22px}
 section{padding:90px 0 30px}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
@@ -100,7 +100,7 @@ footer a{color:#9db4df;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <canvas id="scene" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div>
-<nav><div class="logo">luxunxun<span>.indo.dev</span></div><div class="links"><a href="#about">关于</a><a href="#projects">项目</a><a href="#stories">故事</a><a href="#skills">技能</a><a href="#timeline">时间线</a><a href="#terminal">终端</a><a href="https://github.com/luxunxun">GitHub</a></div></nav>
+<nav><div class="logo">luxunxun<span>.indo.dev</span></div><div class="links"><a href="#about">关于</a><a href="#projects">项目</a><a href="#stories">故事</a><a href="#skills">技能</a><a href="#timeline">时间线</a><a href="#terminal">终端</a><a href="https://github.com/luxunxun">GitHub</a></div><button id="langBtn" aria-label="Switch language">中文</button></nav>
 <main>
 <section class="hero"><div id="panel">
 <div class="badge"><i></i> INDIE DEVELOPER · AI ENGINEERING</div>
@@ -177,10 +177,16 @@ footer a{color:#9db4df;text-decoration:none}
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- 打字机 ---------- */
-  var roles = [
+  var lang0 = "en"; try{ lang0 = localStorage.getItem("lang") || "en"; }catch(e){}
+  var roles = lang0 === "zh" ? [
     "独立开发者 · AI 工程与云原生架构",
     "AI 工程 · AI Engineering",
     "边缘节点网络 · 自动化 · 云原生",
+    "Build small. Run forever."
+  ] : [
+    "Indie Developer · AI Engineering & Cloud Native",
+    "AI Agents · Edge Network · Automation",
+    "One person. A full-time team.",
     "Build small. Run forever."
   ];
   var typed = document.getElementById("typed");
@@ -427,6 +433,58 @@ fetch("https://hn.algolia.com/api/v1/search?query=AI&tags=story&hitsPerPage=12")
    if(hits.length)render(hits);
  })
  .catch(function(){/* 保留静态兜底 */});
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+/* [selector, index, English] — Chinese original captured from DOM */
+var T=[
+["nav .links a",0,"About"],["nav .links a",1,"Projects"],["nav .links a",2,"Stories"],["nav .links a",3,"Skills"],["nav .links a",4,"Timeline"],["nav .links a",5,"Terminal"],
+[".hello",0,"Hi, I'm"],
+[".sub",0,"I build <b>AI agent workflows and cloud-native systems</b> as an indie developer — long-running infrastructure from edge nodes and data services to this very page."],
+["#about h2",0,'<span class="no">01</span>Five Questions'],["#about .lead",0,"A personal homepage should first answer five questions."],
+[".qa .card b",0,"Who I Am"],[".qa .card small",0,"luxunxun, indie developer. Focused on AI engineering and cloud-native architecture. I believe small, well-built systems can run for years and keep evolving: integrate resources with engineering thinking, replace repetition with automation, and ship real systems instead of slides."],
+[".qa .card b",1,"What I'm Building"],[".qa .card small",1,"A personal cloud-native infrastructure: edge nodes, data insights, AI news aggregation and automated operations — amplified by agent workflows."],
+[".qa .card b",2,"Vision"],[".qa .card small",2,"Give one person the delivery power of a team — systems run 24/7 on their own, humans focus on judgment and creation."],
+[".qa .card b",3,"What I Offer"],[".qa .card small",3,"AI application delivery, cloud-native architecture, automated operations, and indie products built end-to-end from zero to one."],
+[".qa .card b",4,"What I'm Looking For"],[".qa .card small",4,"Teams and partners who believe in long-termism: turning AI capability into products that are truly usable and reliable."],
+["#projects h2",0,'<span class="no">02</span>Projects'],["#projects .lead",0,"Integrating scattered resources with cloud-native architecture into sustainable indie products."],
+["#projects .card b",0,"Edge Node Network"],["#projects .card small",0,"Cloud-native edge nodes with keepalive, health checks and self-recovery."],
+["#projects .card b",1,"Data Insights Platform"],["#projects .card small",1,"Real-time visit analytics: regional distribution, time-series calendar, hourly trends and guestbook."],
+["#projects .card b",2,"Personal Homepage"],["#projects .card small",2,"Indie developer homepage: GitHub Pages edge hosting + Three.js WebGL 3D rendering."],
+["#projects .card b",3,"AI News Aggregation"],["#projects .card small",3,"Real-time aggregation of global AI developments with a live ticker and trend tracking."],
+["#projects .card b",4,"Automated Operations"],["#projects .card small",4,"Scheduled patrols, health checks, self-healing and daily digests — the system takes care of itself."],
+["#projects .card b",5,"Finance Self-Study System"],["#projects .card small",5,"Daily structured study of finance, from pricing arbitrage to SEC filings, distilled into reusable checklists."],
+["#edge h2",0,'<span class="no">03</span>Edge'],
+[".manifest p",0,'Others ship features. I ship <span style="color:var(--cyan)">systems that keep running</span>.<br>Others chase trends. I turn trends into <span style="color:var(--pink)">my own infrastructure</span>.'],
+[".manifest small",0,"Full-stack delivery × AI agent leverage × cloud-native orchestration × automated ops — one person, a round-the-clock team."],
+["#skills h2",0,'<span class="no">04</span>Skills'],["#skills .lead",0,"Core stack, forged by continuously shipping real systems."],
+[".skill .row span:first-child",0,"AI Engineering & Agent Workflows"],[".skill .row span:first-child",1,"Cloud-Native Architecture & Orchestration"],[".skill .row span:first-child",2,"Linux / Edge Node Operations"],[".skill .row span:first-child",3,"Full-Stack Web Development"],[".skill .row span:first-child",4,"Automation & DevOps"],[".skill .row span:first-child",5,"Cross-Platform: Apple + Windows"],
+["#stories h2",0,'<span class="no">05</span>Stories'],["#stories .lead",0,"Three project stories worth sitting down for."],
+[".story > b",0,"🛰️ Building an Edge Node Network from Zero"],[".story > b",1,"📊 The Timezone War of a Data Platform"],[".story > b",2,"🌐 A Personal Brand Site in One Day"],
+[".story p",0,"Needed a stable, low-latency personal network channel."],[".story p",1,"Own selection, deployment and long-term operations, solo."],[".story p",2,"Cloud-native node deployment with keepalive, log governance and restart self-recovery."],[".story p",3,"~200ms latency, stable long-term, near-zero maintenance."],
+[".story p",4,"The visit calendar's new day wasn't clickable — a user spotted it before I did."],[".story p",5,"Find and fix cross-timezone date inconsistency."],[".story p",6,"Traced it to app-layer vs database-layer timezone mismatch; unified them and verified live."],[".story p",7,"Calendar fixed; added an end-to-end timezone consistency checklist."],
+[".story p",8,"Wanted an independent domain and homepage of my own."],[".story p",9,"Domain, hosting, SSL and 3D visuals — all at once."],[".story p",10,"Registered the domain, configured DNS, GitHub Pages edge hosting, Three.js particle nebula and AI news feed."],[".story p",11,"luxunxun.indo.dev is live — a digital name card for a personal brand."],
+["#timeline h2",0,'<span class="no">06</span>Timeline'],["#timeline .lead",0,"From an edge node to a complete cloud-native infrastructure, step by step."],
+[".tl b",0,"Edge Node Network Live"],[".tl p",0,"Cloud-native edge node with keepalive and self-recovery, ~200ms latency."],
+[".tl b",1,"Data Insights Platform Live"],[".tl p",1,"Visit analytics on PHP 8.5 and MySQL, with regional and time-series insights."],
+[".tl b",2,"Independent Brand & 3D Homepage"],[".tl p",2,"luxunxun.indo.dev live on GitHub Pages edge hosting with Three.js particle nebula."],
+["#terminal h2",0,'<span class="no">07</span>Terminal'],["#terminal .lead",0,"System status, one command away."],
+["footer span",0,"luxunxun.indo.dev · Hosted on GitHub Pages"],["footer a",1,"Stats"]
+];
+var zh=T.map(function(t){var el=document.querySelectorAll(t[0])[t[1]];return el?el.innerHTML:"";});
+var btn=document.getElementById("langBtn");
+function apply(lang){
+  T.forEach(function(t,i){var el=document.querySelectorAll(t[0])[t[1]];if(el)el.innerHTML=(lang==="zh"?zh[i]:t[2]);});
+  document.documentElement.lang=(lang==="zh"?"zh-CN":"en");
+  btn.textContent=(lang==="zh"?"EN":"中文");
+  try{localStorage.setItem("lang",lang);}catch(e){}
+}
+var cur="en";try{cur=localStorage.getItem("lang")||"en";}catch(e){}
+apply(cur);
+btn.addEventListener("click",function(){cur=(cur==="zh"?"en":"zh");apply(cur);location.reload();});
 })();
 </script>
 </body></html>
