@@ -85,10 +85,22 @@ footer a{color:#9db4df;text-decoration:none}
 @keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:760px){.ticker-label{padding:12px 10px;letter-spacing:.08em}}
 @media(max-width:760px){.cards{grid-template-columns:1fr}.skills{grid-template-columns:1fr;padding:26px}nav .links{display:none}.stats{gap:9px}}
+
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.qa .card{cursor:default}.qa .card:first-child{grid-column:span 2}
+.manifest{background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(167,139,250,.14),rgba(244,114,182,.12));border:1px solid var(--line);border-radius:26px;padding:44px;backdrop-filter:blur(18px);text-align:center}
+.manifest p{font-size:clamp(20px,3.6vw,30px);font-weight:750;line-height:1.6}
+.manifest small{display:block;margin-top:16px;color:var(--muted);line-height:1.8}
+.star{display:grid;gap:16px}
+.story{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:30px;backdrop-filter:blur(16px)}
+.story b{font-size:18px}.story .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+.story h4{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;color:var(--cyan);margin-bottom:7px}
+.story p{color:var(--muted);font-size:13.5px;line-height:1.75}
+@media(max-width:760px){.qa{grid-template-columns:1fr}.qa .card:first-child{grid-column:span 1}.story .grid{grid-template-columns:1fr 1fr}.manifest{padding:30px 22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <canvas id="scene" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div>
-<nav><div class="logo">luxunxun<span>.indo.dev</span></div><div class="links"><a href="#projects">项目</a><a href="#skills">技能</a><a href="#timeline">时间线</a><a href="#terminal">终端</a><a href="https://github.com/luxunxun">GitHub</a></div></nav>
+<nav><div class="logo">luxunxun<span>.indo.dev</span></div><div class="links"><a href="#about">关于</a><a href="#projects">项目</a><a href="#stories">故事</a><a href="#skills">技能</a><a href="#timeline">时间线</a><a href="#terminal">终端</a><a href="https://github.com/luxunxun">GitHub</a></div></nav>
 <main>
 <section class="hero"><div id="panel">
 <div class="badge"><i></i> INDIE DEVELOPER · AI ENGINEERING</div>
@@ -101,15 +113,31 @@ footer a{color:#9db4df;text-decoration:none}
 <div class="scroll-hint">SCROLL ↓</div>
 </div></section>
 
-<section id="projects" class="reveal"><h2><span class="no">01</span>项目</h2>
+<section id="about" class="reveal"><h2><span class="no">01</span>五问</h2>
+<p class="lead">一个人的主页，先回答五个问题。</p>
+<div class="qa">
+<div class="card tilt"><span class="icon">🧭</span><b>我是谁</b><small>luxunxun，独立开发者。专注 AI 工程与云原生架构，相信小而美的系统也能长期运行、持续进化。我的工作方式是：用工程思维整合资源，用自动化代替重复劳动，用真实上线代替纸上谈兵。</small></div>
+<div class="card tilt"><span class="icon">🔨</span><b>在做什么</b><small>构建一套个人云原生基础设施：边缘节点、数据洞察、AI 新闻聚合与自动化运维，并以 Agent 工作流放大个人产能。</small></div>
+<div class="card tilt"><span class="icon">🔭</span><b>愿景</b><small>让一个人也能拥有一支团队的交付能力——系统 24/7 自主运行，人只负责判断与创造。</small></div>
+<div class="card tilt"><span class="icon">🎁</span><b>我能提供什么</b><small>AI 应用落地、云原生架构设计、自动化运维与独立产品从 0 到 1 的完整交付。</small></div>
+<div class="card tilt"><span class="icon">🤝</span><b>我在寻找什么</b><small>认同长期主义的团队与伙伴：一起把 AI 能力做成真正可用、可靠的产品。</small></div>
+</div></section>
+
+<section id="projects" class="reveal"><h2><span class="no">02</span>项目</h2>
 <p class="lead">以云原生架构整合分散资源，构建可持续运行的独立产品。</p>
 <div class="cards">
 <a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🛰️</span><b>边缘节点网络</b><small>云原生边缘节点，具备保活、健康检查与故障自恢复能力。</small><div class="tech"><span>Xray</span><span>Linux</span><span>Keepalive</span></div></a>
 <a class="card tilt" href="https://luxunxun.infinityfreeapp.com"><span class="arrow">↗</span><span class="icon">📊</span><b>数据洞察平台</b><small>实时访问分析：地域分布、时序日历、小时级趋势与互动留言。</small><div class="tech"><span>PHP 8.5</span><span>MySQL</span><span>InfinityFree</span></div></a>
 <a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">🌐</span><b>个人主页</b><small>独立开发者主页：GitHub Pages 边缘托管 + Three.js WebGL 3D 渲染。</small><div class="tech"><span>GitHub Pages</span><span>Three.js</span><span>SSL</span></div></a>
+<a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">📰</span><b>AI 新闻聚合</b><small>实时聚合全球 AI 动态，滚动资讯流与热点追踪，信息先人一步。</small><div class="tech"><span>API</span><span>Realtime</span><span>Aggregation</span></div></a>
+<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🤖</span><b>自动化运维系统</b><small>定时巡检、健康检查、故障自愈与日报汇总，系统自己照顾自己。</small><div class="tech"><span>Cron</span><span>Agent</span><span>Self-healing</span></div></a>
+<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">📈</span><b>金融自学系统</b><small>每日结构化研习金融体系，从定价套利到 SEC 文件，沉淀可复用清单。</small><div class="tech"><span>Research</span><span>Daily</span><span>Checklist</span></div></a>
 </div></section>
 
-<section id="skills" class="reveal"><h2><span class="no">02</span>技能</h2>
+<section id="edge" class="reveal"><h2><span class="no">03</span>竞争力</h2>
+<div class="manifest"><p>别人交付功能，我交付<span style="color:var(--cyan)">长期运行的系统</span>；<br>别人追逐热点，我把热点变成<span style="color:var(--pink)">自己的基础设施</span>。</p><small>全栈交付 × AI Agent 放大 × 云原生编排 × 自动化运维——一个人，就是一支全天候团队。</small></div></section>
+
+<section id="skills" class="reveal"><h2><span class="no">04</span>技能</h2>
 <p class="lead">核心技术栈，源于真实系统的持续交付。</p>
 <div class="skills" id="skillBox">
 <div class="skill"><div class="row"><span>AI 工程与 Agent 工作流</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
@@ -120,7 +148,15 @@ footer a{color:#9db4df;text-decoration:none}
 <div class="skill"><div class="row"><span>跨平台生态 Apple + Windows</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
 </div></section>
 
-<section id="timeline" class="reveal"><h2><span class="no">03</span>时间线</h2>
+<section id="stories" class="reveal"><h2><span class="no">05</span>故事</h2>
+<p class="lead">三个可以坐下来慢慢讲的项目故事。</p>
+<div class="star">
+<div class="story"><b>🛰️ 从零搭建边缘节点网络</b><div class="grid"><div><h4>SITUATION</h4><p>需要一条稳定、低延迟的个人网络通道。</p></div><div><h4>TASK</h4><p>独立完成选型、部署与长期运维。</p></div><div><h4>ACTION</h4><p>云原生部署节点，配保活、日志治理与重启自恢复。</p></div><div><h4>RESULT</h4><p>延迟约 200ms，长期稳定在线，近乎零维护。</p></div></div></div>
+<div class="story"><b>📊 数据洞察平台的时区之战</b><div class="grid"><div><h4>SITUATION</h4><p>访问日历新的一天无法点击，用户先于我发现。</p></div><div><h4>TASK</h4><p>定位并修复跨时区日期不一致。</p></div><div><h4>ACTION</h4><p>排查发现应用层与数据库层时区不一致，统一到同一时区并验证上线。</p></div><div><h4>RESULT</h4><p>日历恢复正常，沉淀了「时区全链路一致」的检查清单。</p></div></div></div>
+<div class="story"><b>🌐 一天建成个人品牌站</b><div class="grid"><div><h4>SITUATION</h4><p>想拥有一个属于自己的独立域名与主页。</p></div><div><h4>TASK</h4><p>域名、托管、SSL、3D 视觉一次到位。</p></div><div><h4>ACTION</h4><p>注册域名、配置 DNS、GitHub Pages 边缘托管、Three.js 粒子星云与 AI 新闻流。</p></div><div><h4>RESULT</h4><p>luxunxun.indo.dev 上线，成为个人品牌的数字名片。</p></div></div></div>
+</div></section>
+
+<section id="timeline" class="reveal"><h2><span class="no">06</span>时间线</h2>
 <p class="lead">从边缘节点出发，逐步构建完整的云原生基础设施。</p>
 <div class="timeline">
 <div class="tl"><time>2026-12</time><b>边缘节点网络上线</b><p>云原生部署边缘节点，集成保活与自恢复机制，延迟约 200ms。</p></div>
@@ -128,7 +164,7 @@ footer a{color:#9db4df;text-decoration:none}
 <div class="tl"><time>2027-01</time><b>独立品牌与 3D 主页</b><p>luxunxun.indo.dev 上线，GitHub Pages 边缘托管，Three.js 粒子星云渲染。</p></div>
 </div></section>
 
-<section id="terminal" class="reveal"><h2><span class="no">04</span>终端</h2>
+<section id="terminal" class="reveal"><h2><span class="no">07</span>终端</h2>
 <p class="lead">系统状态，一条命令尽览。</p>
 <div class="terminal"><div class="term-head"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>luxunxun@indo: ~</span></div>
 <div class="term-body" id="termBody"></div></div></section>
