@@ -112,14 +112,33 @@ footer a{color:#9db4df;text-decoration:none}
  h2{font-size:28px}.lead{margin-bottom:24px}
 }
 @media(max-width:400px){.stats{grid-template-columns:1fr 1fr}.badge{font-size:10px;letter-spacing:.14em}}
+
+.subtitle{margin-top:14px;font-size:clamp(18px,3.6vw,26px);font-weight:700;color:#e6eeff}
+.poslines{margin-top:16px;display:grid;gap:6px;max-width:680px;color:var(--muted);font-size:15px;line-height:1.7}
+.poslines b{color:var(--cyan);font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.14em;margin-right:8px}
+.badges{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.bdg{font-size:12px;padding:6px 11px;border-radius:8px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(167,139,250,.18));border:1px solid rgba(165,243,252,.35);color:#dbeafe}
+.metric{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.16);font-family:ui-monospace,monospace;font-size:12px;color:var(--mint);line-height:1.7}
+.radar{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ring{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:14px}
+.ring i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--cyan),var(--violet))}
+@media(max-width:760px){.radar,.foot{grid-template-columns:1fr}.poslines{font-size:14px}.subtitle{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <canvas id="scene" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div>
-<nav><div class="logo">luxunxun<span>.indo.dev</span></div><div class="links"><a href="#about">关于</a><a href="#projects">项目</a><a href="#stories">故事</a><a href="#skills">技能</a><a href="#timeline">时间线</a><a href="#terminal">终端</a><a href="https://github.com/luxunxun">GitHub</a></div><button id="langBtn" aria-label="Switch language">中文</button></nav>
+<nav><div class="logo">luxunxun<span>.indo.dev</span></div><div class="links"><a href="#about">关于</a><a href="#projects">项目</a><a href="#stories">故事</a><a href="#skills">技能</a><a href="#timeline">时间线</a><a href="#terminal">终端</a><a href="#radar">雷达</a><a href="#footprint">足迹</a><a href="https://github.com/luxunxun">GitHub</a></div><button id="langBtn" aria-label="Switch language">中文</button></nav>
 <main>
 <section class="hero"><div id="panel">
 <div class="badge"><i></i> INDIE DEVELOPER · AI ENGINEERING</div>
 <h1><span class="hello">你好，我是</span><span class="name">luxunxun</span></h1>
+<div class="subtitle">AI Agent 工程师 · 云原生独立开发者 · 十年工控老兵</div>
+<div class="poslines">
+<div><b>BUILD</b><span class="pos">把大模型能力做成能长期运行的产品系统，而不是一次性 Demo。</span></div>
+<div><b>RUN</b><span class="pos">边缘节点、自托管服务与自动化运维，24/7 自主运行、故障自愈。</span></div>
+<div><b>PROVE</b><span class="pos">342 Stars 技术雷达、59 个仓库沉淀，每项能力都有真实系统背书。</span></div>
+</div>
+<div class="badges"><span class="bdg">🏭 10+ 年工控</span><span class="bdg">🤖 AI Agent</span><span class="bdg">⭐ 342 Stars</span><span class="bdg">📦 59 Repos</span><span class="bdg">🌐 自有域名</span><span class="bdg">⚡ 24/7 在线</span></div>
 <div class="type"><span class="prompt">&gt;</span> <span id="typed"></span><span class="cursor"></span></div>
 <p class="sub">从 <b>Windows/.NET 工控</b> 到 <b>AI Agent 工程</b>：342 个 Star、59 个仓库的长期积累，专注 LLM 工具链、多智能体工作流与自托管基础设施。</p>
 <div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code / MCP</span><span class="tag">LLM Toolchain</span><span class="tag">C# / .NET</span><span class="tag">OPC / PLC</span><span class="tag">NAS / Self-hosted</span></div>
@@ -139,9 +158,9 @@ footer a{color:#9db4df;text-decoration:none}
 </div></section>
 
 <section id="projects" class="reveal"><h2><span class="no">02</span>项目</h2>
-<p class="lead">以云原生架构整合分散资源，构建可持续运行的独立产品。</p>
+<p class="lead">以云原生架构整合分散资源，构建可持续运行的独立产品。每个项目都真实上线、持续运行，并沉淀为可复用的工程资产——不是练手 Demo，而是每天都在工作的系统。</p>
 <div class="cards">
-<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🛰️</span><b>AI Agent 工具链</b><small>Claude Code、MCP 与多智能体协作的工具链实践与工作流编排。</small><div class="tech"><span>Claude Code</span><span>MCP</span><span>Multi-Agent</span></div></a>
+<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🛰️</span><b>AI Agent 工具链</b><small>Claude Code、MCP 与多智能体协作的工具链实践与工作流编排。</small><div class="metric">成果：多智能体工作流日常运行 · 工具链覆盖编码/调研/运维</div><div class="metric">成果：横转竖+字幕+粗剪自动化 · 单条处理分钟级</div><div class="metric">成果：产线数据实时采集 · 上位机长期稳定运行</div><div class="metric">成果：照片/文件/服务自托管 · 数据不出家门</div><div class="metric">成果：每日巡检+日报自动生成 · 故障分钟级自愈</div><div class="metric">成果：地域/日历/小时三维分析 · 真实访客持续增长</div><div class="tech"><span>Claude Code</span><span>MCP</span><span>Multi-Agent</span></div></a>
 <a class="card tilt" href="https://luxunxun.infinityfreeapp.com"><span class="arrow">↗</span><span class="icon">📊</span><b>视频创作管线</b><small>AI 辅助剪辑与后期自动化：字幕、粗剪、横竖屏转换一条龙。</small><div class="tech"><span>FFmpeg</span><span>AI Editing</span><span>Automation</span></div></a>
 <a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">🌐</span><b>工业控制系统</b><small>C#/.NET 上位机与 OPC/PLC 通信，产线数据采集与监控。</small><div class="tech"><span>C#</span><span>.NET</span><span>OPC/PLC</span></div></a>
 <a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">📰</span><b>NAS 与自托管</b><small>家庭服务器与自托管服务集群，数据主权握在自己手里。</small><div class="tech"><span>NAS</span><span>Docker</span><span>Self-hosted</span></div></a>
@@ -153,7 +172,7 @@ footer a{color:#9db4df;text-decoration:none}
 <div class="manifest"><p>别人交付功能，我交付<span style="color:var(--cyan)">长期运行的系统</span>；<br>别人追逐热点，我把热点变成<span style="color:var(--pink)">自己的基础设施</span>。</p><small>全栈交付 × AI Agent 放大 × 云原生编排 × 自动化运维——一个人，就是一支全天候团队。</small></div></section>
 
 <section id="skills" class="reveal"><h2><span class="no">04</span>技能</h2>
-<p class="lead">核心技术栈，源于真实系统的持续交付。</p>
+<p class="lead">核心技术栈，源于真实系统的持续交付。从产线工控的严谨，到 AI Agent 的敏捷，技能的每一分都对应着上线运行的系统。</p>
 <div class="skills" id="skillBox">
 <div class="skill"><div class="row"><span>AI Agent / LLM 工具链</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
 <div class="skill"><div class="row"><span>Claude Code / MCP / 多智能体</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
@@ -164,7 +183,7 @@ footer a{color:#9db4df;text-decoration:none}
 </div></section>
 
 <section id="stories" class="reveal"><h2><span class="no">05</span>故事</h2>
-<p class="lead">三个可以坐下来慢慢讲的项目故事。</p>
+<p class="lead">三个可以坐下来慢慢讲的项目故事：跨界转型的抉择、线上故障的定位、从零到一的交付。面试时能讲清背景、行动与结果，才是真本事。</p>
 <div class="star">
 <div class="story"><b>🏭 从工控产线到 AI Agent</b><div class="grid"><div><h4>SITUATION</h4><p>十年工控经验，面对 AI 浪潮如何转身。</p></div><div><h4>TASK</h4><p>把工业级的可靠性思维带进 AI 工程。</p></div><div><h4>ACTION</h4><p>系统化研习 LLM 工具链，59 个仓库沉淀实践。</p></div><div><h4>RESULT</h4><p>形成工控严谨性 × AI 敏捷性的独特组合。</p></div></div></div>
 <div class="story"><b>📊 数据洞察平台的时区之战</b><div class="grid"><div><h4>SITUATION</h4><p>访问日历新的一天无法点击，用户先于我发现。</p></div><div><h4>TASK</h4><p>定位并修复跨时区日期不一致。</p></div><div><h4>ACTION</h4><p>排查发现应用层与数据库层时区不一致，统一到同一时区并验证上线。</p></div><div><h4>RESULT</h4><p>日历恢复正常，沉淀了「时区全链路一致」的检查清单。</p></div></div></div>
@@ -181,7 +200,25 @@ footer a{color:#9db4df;text-decoration:none}
 <div class="tl"><time>2027-01</time><b>独立品牌与 3D 主页</b><p>luxunxun.indo.dev 上线，GitHub Pages 边缘托管，Three.js 粒子星云渲染。</p></div>
 </div></section>
 
-<section id="terminal" class="reveal"><h2><span class="no">07</span>终端</h2>
+
+<section id="radar" class="reveal"><h2><span class="no">07</span>技术雷达</h2>
+<p class="lead">正在密切关注并动手验证的方向——雷达不是收藏夹，每项都在真实项目里试过。</p>
+<div class="radar">
+<div class="card tilt"><span class="icon">🔌</span><b>MCP 协议生态</b><small>Model Context Protocol 正在成为 Agent 连接工具与数据的标准接口。关注官方服务器、社区实现与安全边界，已在工作流中实际接入。</small><div class="ring"><i style="width:92%"></i></div><div class="metric">ADOPT · 已采用</div></div>
+<div class="card tilt"><span class="icon">🧠</span><b>Agent 记忆系统</b><small>长期记忆、推理链记录与上下文工程，决定 Agent 能否从玩具变成同事。关注记忆分层、遗忘策略与可审计性。</small><div class="ring"><i style="width:78%"></i></div><div class="metric">TRIAL · 试验中</div></div>
+<div class="card tilt"><span class="icon">👥</span><b>多智能体协作</b><small>角色分工、任务编排与结果校验。一个人指挥一支 Agent 团队，关键在拆解、验收与成本控制。</small><div class="ring"><i style="width:85%"></i></div><div class="metric">ADOPT · 已采用</div></div>
+<div class="card tilt"><span class="icon">🎬</span><b>视频 AI 后期</b><small>AI 粗剪、字幕、数字人与 3D 动画创作。关注开源管线与本地推理，让创作流程自动化。</small><div class="ring"><i style="width:70%"></i></div><div class="metric">ASSESS · 评估中</div></div>
+</div></section>
+
+<section id="footprint" class="reveal"><h2><span class="no">08</span>开源足迹</h2>
+<p class="lead">342 个 Star 是一张技术品味地图：关注什么，就会成为什么。</p>
+<div class="foot">
+<div class="card tilt"><span class="icon">🤖</span><b>AI / Agent / 大模型</b><small>占比最高：智能体平台、多智能体框架、提示词工程、Claude Code 工具链、本地模型训练。</small><div class="metric">~55% · 核心方向</div></div>
+<div class="card tilt"><span class="icon">🎥</span><b>视频 / 媒体 / 创作</b><small>AI 短视频工厂、镜头创作、录屏与编辑器、直播源——创作管线的零件库。</small><div class="metric">~20% · 创作方向</div></div>
+<div class="card tilt"><span class="icon">🛠️</span><b>开发与系统工具</b><small>Windows 工具、.NET 生态、无头浏览器、NAS 资源与跨平台 UI，工控底子的延伸。</small><div class="metric">~25% · 工程底座</div></div>
+</div></section>
+
+<section id="terminal" class="reveal"><h2><span class="no">09</span>终端</h2>
 <p class="lead">系统状态，一条命令尽览。</p>
 <div class="terminal"><div class="term-head"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>luxunxun@indo: ~</span></div>
 <div class="term-body" id="termBody"></div></div></section>
@@ -490,7 +527,33 @@ var T=[
 [".tl b",2,"Edge Node Network Live"],[".tl p",2,"Cloud-native edge node with keepalive and self-recovery, ~200ms latency."],
 [".tl b",3,"Data Insights Platform Live"],[".tl p",3,"Visit analytics on PHP 8.5 and MySQL, with regional and time-series insights."],
 [".tl b",4,"Independent Brand & 3D Homepage"],[".tl p",4,"luxunxun.indo.dev live on GitHub Pages edge hosting with Three.js particle nebula."],
-["#terminal h2",0,'<span class="no">07</span>Terminal'],["#terminal .lead",0,"System status, one command away."],
+["#terminal h2",0,'<span class="no">09</span>Terminal'],["#terminal .lead",0,"System status, one command away."],
+["nav .links a",6,"Radar"],["nav .links a",7,"Footprint"],
+[".subtitle",0,"AI Agent Engineer · Cloud-Native Indie Developer · 10-Year Industrial Veteran"],
+[".pos",0,"Turning LLM capability into product systems that run for years, not one-off demos."],
+[".pos",1,"Edge nodes, self-hosted services and automated ops — running 24/7 with self-healing."],
+[".pos",2,"A 342-star tech radar and 59 repositories — every skill backed by a real system."],
+[".bdg",0,"🏭 10+ Years Industrial"],[".bdg",1,"🤖 AI Agents"],[".bdg",2,"⭐ 342 Stars"],[".bdg",3,"📦 59 Repos"],[".bdg",4,"🌐 Own Domain"],[".bdg",5,"⚡ 24/7 Online"],
+["#projects .lead",0,"Integrating scattered resources with cloud-native architecture into sustainable indie products. Every project is live, running daily, and distilled into reusable engineering assets — not practice demos, but systems that work every day."],
+[".metric",0,"Outcome: multi-agent workflows in daily use · coding/research/ops covered"],
+[".metric",1,"Outcome: aspect conversion + subtitles + rough cut automated · minutes per video"],
+[".metric",2,"Outcome: real-time production data acquisition · HMI running stably for years"],
+[".metric",3,"Outcome: photos/files/services self-hosted · data never leaves home"],
+[".metric",4,"Outcome: daily patrols + digests automated · self-healing in minutes"],
+[".metric",5,"Outcome: region/calendar/hour analytics · real visitors growing"],
+["#skills .lead",0,"Core stack, forged by continuously shipping real systems. From factory-floor rigor to AI-agent agility, every point maps to a system running in production."],
+["#stories .lead",0,"Three stories worth sitting down for: a career pivot, a production bug hunt, and a zero-to-one delivery. Background, action, result — that's the real skill."],
+["#radar h2",0,'<span class="no">07</span>Tech Radar'],["#radar .lead",0,"Directions I'm watching closely and validating hands-on — a radar is not a bookmark folder; everything here has been tried in real projects."],
+["#radar .card b",0,"MCP Protocol Ecosystem"],["#radar .card small",0,"Model Context Protocol is becoming the standard interface between agents, tools and data. Tracking official servers, community implementations and security boundaries — already wired into my workflows."],
+["#radar .card b",1,"Agent Memory Systems"],["#radar .card small",1,"Long-term memory, reasoning traces and context engineering decide whether an agent is a toy or a teammate. Watching memory layering, forgetting policies and auditability."],
+["#radar .card b",2,"Multi-Agent Collaboration"],["#radar .card small",2,"Role division, task orchestration and result verification. One person directing an agent team — the keys are decomposition, acceptance checks and cost control."],
+["#radar .card b",3,"Video AI Post-Production"],["#radar .card small",3,"AI rough cuts, subtitles, digital humans and 3D animation. Tracking open-source pipelines and local inference to automate creation."],
+["#radar .metric",0,"ADOPT"],["#radar .metric",1,"TRIAL"],["#radar .metric",2,"ADOPT"],["#radar .metric",3,"ASSESS"],
+["#footprint h2",0,'<span class="no">08</span>Open Source Footprint'],["#footprint .lead",0,"342 stars form a map of technical taste: what you follow is what you become."],
+["#footprint .card b",0,"AI / Agents / LLMs"],["#footprint .card small",0,"The largest share: agent platforms, multi-agent frameworks, prompt engineering, Claude Code toolchains, local model training."],
+["#footprint .card b",1,"Video / Media / Creation"],["#footprint .card small",1,"AI short-video factories, shot craft, recorders and editors, live sources — the parts bin for a creation pipeline."],
+["#footprint .card b",2,"Dev & System Tools"],["#footprint .card small",2,"Windows tools, the .NET ecosystem, headless browsers, NAS resources and cross-platform UI — extensions of an industrial-control foundation."],
+["#footprint .metric",0,"~55% · Core"],["#footprint .metric",1,"~20% · Creation"],["#footprint .metric",2,"~25% · Foundation"],
 ["footer span",0,"luxunxun.indo.dev · Hosted on GitHub Pages"],["footer a",1,"Stats"]
 ];
 var zh=T.map(function(t){var el=document.querySelectorAll(t[0])[t[1]];return el?el.innerHTML:"";});
