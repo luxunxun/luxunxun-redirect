@@ -1,188 +1,126 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luxunxun — Personal Page</title>
 <meta name="description" content="luxunxun — AI 工具与免费基础设施爱好者">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#05070d;--text:#eef2ff;--muted:#94a3c4;
-  --cyan:#22d3ee;--violet:#a78bfa;--pink:#f472b6;--mint:#6ee7c8;
-  --glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);
-}
-html,body{height:100%}
-body{
-  background:
-    radial-gradient(1000px 560px at 85% -10%,rgba(124,58,237,.34),transparent 60%),
-    radial-gradient(820px 520px at -12% 108%,rgba(8,145,178,.30),transparent 58%),
-    radial-gradient(620px 420px at 50% 55%,rgba(219,39,119,.10),transparent 65%),
-    var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  min-height:100vh;overflow-x:hidden;
-  display:flex;align-items:center;justify-content:center;
-  padding:44px 20px 36px;
-}
+:root{--bg:#05070d;--text:#eef2ff;--muted:#94a3c4;--cyan:#22d3ee;--violet:#a78bfa;--pink:#f472b6;--mint:#6ee7c8;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.13)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1000px 560px at 85% -10%,rgba(124,58,237,.34),transparent 60%),radial-gradient(820px 520px at -12% 108%,rgba(8,145,178,.30),transparent 58%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse at center,transparent 42%,rgba(3,5,10,.72) 100%)}
-.grid-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;
-  background-image:linear-gradient(rgba(148,197,255,.16) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(148,197,255,.16) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse at center,black 25%,transparent 78%);
-          mask-image:radial-gradient(ellipse at center,black 25%,transparent 78%)}
-main{position:relative;z-index:2;width:100%;max-width:720px;perspective:1200px}
-.panel{transform-style:preserve-3d;will-change:transform}
-
-.badge{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.24em;
-  color:#c7d7ff;background:var(--glass);border:1px solid var(--line);border-radius:999px;
-  padding:8px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 0 26px rgba(56,189,248,.16),inset 0 1px 0 rgba(255,255,255,.14);
-  animation:rise .9s ease both}
-.badge i{width:7px;height:7px;border-radius:50%;background:var(--mint);
-  box-shadow:0 0 0 0 rgba(110,231,200,.55);animation:pulse 2.2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(110,231,200,0)}100%{box-shadow:0 0 0 0 rgba(110,231,200,0)}}
-
-h1{margin-top:26px;font-size:clamp(52px,11vw,96px);font-weight:850;letter-spacing:-.035em;line-height:.98;
-  animation:rise .9s .08s ease both}
-h1 .hello{display:block;font-size:.34em;font-weight:650;letter-spacing:.02em;color:#cbd8f5;margin-bottom:14px}
-h1 .name{
-  background:linear-gradient(92deg,#fff 0%,var(--cyan) 28%,var(--violet) 58%,var(--pink) 88%,#fff 115%);
-  background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 26px rgba(99,140,255,.34));
-  animation:shine 6s ease-in-out infinite alternate}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(3,5,10,.72) 100%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;backdrop-filter:blur(16px);background:rgba(5,7,13,.55);border-bottom:1px solid var(--line)}
+nav .logo{font-family:ui-monospace,Menlo,monospace;font-weight:700}nav .logo span{color:var(--cyan)}
+nav .links{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:0 22px}
+section{padding:90px 0 30px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+.badge{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.24em;color:#c7d7ff;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 16px;width:fit-content}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(110,231,200,0)}}
+h1{margin-top:26px;font-size:clamp(52px,11vw,100px);font-weight:850;letter-spacing:-.035em;line-height:.98}
+h1 .hello{display:block;font-size:.34em;font-weight:650;color:#cbd8f5;margin-bottom:14px}
+h1 .name{background:linear-gradient(92deg,#fff,var(--cyan) 28%,var(--violet) 58%,var(--pink) 88%,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(99,140,255,.34));animation:shine 6s ease-in-out infinite alternate}
 @keyframes shine{from{background-position:0% 50%}to{background-position:100% 50%}}
-
-.type{margin-top:24px;min-height:34px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:clamp(16px,3.4vw,21px);color:#dbeafe;animation:rise .9s .16s ease both}
-.type .prompt{color:var(--cyan)}
-.type .cursor{display:inline-block;width:9px;height:1.08em;margin-left:3px;vertical-align:-.16em;
-  background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:blink 1s steps(1) infinite}
+.type{margin-top:24px;min-height:34px;font-family:ui-monospace,Menlo,monospace;font-size:clamp(16px,3.4vw,21px);color:#dbeafe}
+.type .prompt{color:var(--cyan)}.cursor{display:inline-block;width:9px;height:1.08em;margin-left:3px;vertical-align:-.16em;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-
-.sub{margin-top:18px;max-width:610px;font-size:16.5px;line-height:1.85;color:var(--muted);
-  animation:rise .9s .24s ease both}
-.sub b{color:#dbeafe;font-weight:650}
-
-.tags{margin-top:24px;display:flex;flex-wrap:wrap;gap:9px;animation:rise .9s .32s ease both}
-.tag{font-size:13px;color:#c9d6f2;background:var(--glass);border:1px solid var(--line);
-  border-radius:999px;padding:7px 13px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.tag:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.65);
-  box-shadow:0 8px 24px rgba(34,211,238,.16)}
-
-.cards{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px;animation:rise .9s .42s ease both}
-a.card{position:relative;overflow:hidden;display:block;min-height:158px;
-  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
-  border:1px solid var(--line);border-radius:22px;padding:24px;
-  text-decoration:none;color:var(--text);
-  backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);
-  box-shadow:0 22px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.15);
-  transform-style:preserve-3d;transition:border-color .3s ease,box-shadow .3s ease}
-a.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;
-  background:linear-gradient(135deg,rgba(103,232,249,.75),transparent 38%,transparent 62%,rgba(244,114,182,.65));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;transition:opacity .3s ease}
-a.card::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
-  right:-86px;top:-104px;background:radial-gradient(circle,rgba(56,189,248,.34),transparent 68%);
-  filter:blur(4px);transition:transform .45s ease}
-a.card:nth-child(2)::after{background:radial-gradient(circle,rgba(167,139,250,.38),transparent 68%)}
-a.card:hover{border-color:rgba(165,243,252,.5);
-  box-shadow:0 30px 70px rgba(0,0,0,.46),0 0 42px rgba(56,189,248,.16),inset 0 1px 0 rgba(255,255,255,.2)}
-a.card:hover::before{opacity:1}
-a.card:hover::after{transform:scale(1.35)}
-.card>*{position:relative;z-index:1;transform:translateZ(28px)}
-.icon{font-size:27px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;
-  background:rgba(8,13,28,.58);border:1px solid var(--line);border-radius:15px;margin-bottom:18px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 26px rgba(0,0,0,.28)}
-.card b{display:block;font-size:17px;margin-bottom:7px;letter-spacing:.01em}
-.card small{display:block;color:var(--muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
-.arrow{position:absolute;right:22px;top:24px;color:#b9c9ec;font-size:20px;
-  transition:transform .3s ease,color .3s ease}
-a.card:hover .arrow{transform:translate(4px,-4px);color:var(--cyan)}
-
-.stats{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;animation:rise .9s .52s ease both}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:17px;
-  padding:17px 18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.stat strong{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:19px;color:#fff;margin-bottom:5px}
+.sub{margin-top:18px;max-width:640px;font-size:16.5px;line-height:1.85;color:var(--muted)}.sub b{color:#dbeafe}
+.tags{margin-top:24px;display:flex;flex-wrap:wrap;gap:9px}
+.tag{font-size:13px;color:#c9d6f2;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:7px 13px;transition:.25s}
+.tag:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.65)}
+.stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:640px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:17px;padding:17px 18px;backdrop-filter:blur(14px)}
+.stat strong{display:block;font-family:ui-monospace,Menlo,monospace;font-size:19px;margin-bottom:5px}
 .stat span{font-size:12px;letter-spacing:.08em;color:var(--muted)}
-
-footer{margin-top:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:12px;color:#64749a;animation:rise 1s .62s ease both}
-footer .glow{color:#9db4df;text-shadow:0 0 16px rgba(96,165,250,.45)}
-
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@media(max-width:640px){
-  body{align-items:flex-start;padding-top:34px}
-  .cards{grid-template-columns:1fr}
-  a.card{min-height:0}
-  .stats{grid-template-columns:1fr 1fr 1fr;gap:9px}
-  .stat{padding:14px 12px}.stat strong{font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-</style>
-</head>
-<body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="grid-overlay" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:13px;letter-spacing:.2em;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+h2{font-size:clamp(30px,5vw,42px);letter-spacing:-.02em;margin-bottom:10px}
+h2 .no{font-family:ui-monospace,Menlo,monospace;font-size:.5em;color:var(--cyan);vertical-align:super;margin-right:10px}
+.lead{color:var(--muted);line-height:1.8;margin-bottom:34px;max-width:640px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;overflow:hidden;display:block;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:22px;padding:26px;text-decoration:none;color:var(--text);backdrop-filter:blur(18px);box-shadow:0 22px 55px rgba(0,0,0,.38);transform-style:preserve-3d;transition:border-color .3s,box-shadow .3s}
+.card:hover{border-color:rgba(165,243,252,.5);box-shadow:0 30px 70px rgba(0,0,0,.46),0 0 42px rgba(56,189,248,.16)}
+.card>*{position:relative;z-index:1;transform:translateZ(24px)}
+.icon{font-size:27px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgba(8,13,28,.58);border:1px solid var(--line);border-radius:15px;margin-bottom:18px}
+.card b{display:block;font-size:17px;margin-bottom:8px}
+.card small{display:block;color:var(--muted);font-size:13.5px;line-height:1.7}
+.card .tech{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.card .tech span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan);border:1px solid rgba(34,211,238,.35);border-radius:6px;padding:3px 8px}
+.arrow{position:absolute;right:22px;top:24px;color:#b9c9ec;font-size:20px;transition:.3s}
+.card:hover .arrow{transform:translate(4px,-4px);color:var(--cyan)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:22px 44px;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:34px;backdrop-filter:blur(16px)}
+.skill .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:9px}
+.skill .row span:last-child{font-family:ui-monospace,Menlo,monospace;color:var(--cyan)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));box-shadow:0 0 16px rgba(99,140,255,.55);transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.timeline{position:relative;margin-left:10px;padding-left:34px;border-left:2px solid rgba(148,197,255,.22)}
+.tl{position:relative;padding-bottom:38px}
+.tl:last-child{padding-bottom:4px}
+.tl::before{content:"";position:absolute;left:-42px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 16px rgba(34,211,238,.7)}
+.tl time{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--cyan)}
+.tl b{display:block;font-size:18px;margin:6px 0}
+.tl p{color:var(--muted);line-height:1.75;font-size:14.5px;max-width:620px}
+.terminal{background:rgba(4,8,18,.82);border:1px solid var(--line);border-radius:18px;overflow:hidden;backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.term-head{display:flex;align-items:center;gap:8px;padding:13px 18px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%}.dot.r{background:#f87171}.dot.y{background:#fbbf24}.dot.g{background:#34d399}
+.term-head span{margin-left:10px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--muted)}
+.term-body{padding:22px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.95;min-height:250px;white-space:pre-wrap;word-break:break-all}
+.term-body .p{color:var(--mint)}.term-body .o{color:#a5b8dd}.term-body .h{color:var(--cyan)}
+footer{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:60px 22px 44px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#64749a;border-top:1px solid rgba(255,255,255,.08)}
+footer a{color:#9db4df;text-decoration:none}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.skills{grid-template-columns:1fr;padding:26px}nav .links{display:none}.stats{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="scene" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div>
+<nav><div class="logo">luxunxun<span>.indo.dev</span></div><div class="links"><a href="#projects">项目</a><a href="#skills">技能</a><a href="#timeline">时间线</a><a href="#terminal">终端</a><a href="https://github.com/luxunxun">GitHub</a></div></nav>
 <main>
-  <div class="panel" id="panel">
-    <div class="badge"><i></i> PERSONAL PAGE · ONLINE</div>
+<section class="hero"><div id="panel">
+<div class="badge"><i></i> PERSONAL PAGE · ONLINE</div>
+<h1><span class="hello">你好，我是</span><span class="name">luxunxun</span></h1>
+<div class="type"><span class="prompt">&gt;</span> <span id="typed"></span><span class="cursor"></span></div>
+<p class="sub">喜欢把<b>免费的云服务器、域名和 API 额度</b>拼起来，搭成能长期跑的小东西——节点、统计站，还有这个页面本身。零成本，也能玩出工程感。</p>
+<div class="tags"><span class="tag">AI 工具</span><span class="tag">免费 VPS</span><span class="tag">自建节点</span><span class="tag">自动化</span><span class="tag">Apple + Windows</span></div>
+<div class="stats"><div class="stat"><strong>¥0</strong><span>HOSTING COST</span></div><div class="stat"><strong>24/7</strong><span>ALWAYS ONLINE</span></div><div class="stat"><strong>3D</strong><span>WEBGL POWERED</span></div></div>
+<div class="scroll-hint">SCROLL ↓</div>
+</div></section>
 
-    <h1><span class="hello">你好，我是</span><span class="name">luxunxun</span></h1>
+<section id="projects" class="reveal"><h2><span class="no">01</span>项目</h2>
+<p class="lead">都是零成本拼出来的长期服务：免费额度负责算力，自己负责把它们接成系统。</p>
+<div class="cards">
+<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🛰️</span><b>自建节点</b><small>免费沙盒上跑的个人节点，带保活与重启自恢复，长期稳定在线。</small><div class="tech"><span>Xray</span><span>Linux</span><span>Keepalive</span></div></a>
+<a class="card tilt" href="https://luxunxun.infinityfreeapp.com"><span class="arrow">↗</span><span class="icon">📊</span><b>访问统计与留言板</b><small>免费 PHP 主机 + MySQL：地区分布、访问日历、小时柱状图和留言板。</small><div class="tech"><span>PHP 8.5</span><span>MySQL</span><span>InfinityFree</span></div></a>
+<a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">🌐</span><b>免费域名主页</b><small>就是你现在看的这个页面：免费域名 + GitHub Pages + Three.js 3D 背景。</small><div class="tech"><span>GitHub Pages</span><span>Three.js</span><span>SSL</span></div></a>
+</div></section>
 
-    <div class="type" aria-label="AI 工具与免费基础设施爱好者">
-      <span class="prompt">&gt;</span> <span id="typed"></span><span class="cursor"></span>
-    </div>
+<section id="skills" class="reveal"><h2><span class="no">02</span>技能</h2>
+<p class="lead">折腾出来的能力树，点数全靠实战。</p>
+<div class="skills" id="skillBox">
+<div class="skill"><div class="row"><span>AI 工具与 Agent 工作流</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
+<div class="skill"><div class="row"><span>免费云资源挖掘</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+<div class="skill"><div class="row"><span>Linux / 节点运维</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+<div class="skill"><div class="row"><span>Web 开发</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+<div class="skill"><div class="row"><span>自动化脚本</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+<div class="skill"><div class="row"><span>跨平台折腾 Apple + Windows</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+</div></section>
 
-    <p class="sub">喜欢把<b>免费的云服务器、域名和 API 额度</b>拼起来，搭成能长期跑的小东西——节点、统计站，还有这个页面本身。零成本，也能玩出工程感。</p>
+<section id="timeline" class="reveal"><h2><span class="no">03</span>时间线</h2>
+<p class="lead">从一台免费沙盒开始，一点点把基础设施攒齐。</p>
+<div class="timeline">
+<div class="tl"><time>2026-12</time><b>自建节点上线</b><p>免费沙盒部署节点，配上保活任务和重启自恢复，延迟约 200ms，开始长期使用。</p></div>
+<div class="tl"><time>2026-12</time><b>访问统计站</b><p>领到免费 PHP 主机，搭了带地区统计、访问日历和留言板的小站，PHP 拉到最高版本。</p></div>
+<div class="tl"><time>2027-01</time><b>免费域名与 3D 主页</b><p>领到 luxunxun.indo.dev，指向 GitHub Pages，做了这个带 Three.js 粒子星云的个人主页。</p></div>
+</div></section>
 
-    <div class="tags">
-      <span class="tag">AI 工具</span>
-      <span class="tag">免费 VPS</span>
-      <span class="tag">自建节点</span>
-      <span class="tag">薅羊毛</span>
-      <span class="tag">Apple + Windows</span>
-    </div>
-
-    <div class="cards">
-      <a class="card tilt" href="https://luxunxun.infinityfreeapp.com">
-        <span class="arrow">↗</span>
-        <span class="icon">📊</span>
-        <b>访问统计与留言板</b>
-        <small>跑在 InfinityFree 免费主机上的小站<br>luxunxun.infinityfreeapp.com</small>
-      </a>
-      <a class="card tilt" href="https://github.com/luxunxun">
-        <span class="arrow">↗</span>
-        <span class="icon">🐙</span>
-        <b>GitHub</b>
-        <small>代码、实验与折腾记录<br>github.com/luxunxun</small>
-      </a>
-    </div>
-
-    <div class="stats" aria-hidden="true">
-      <div class="stat"><strong>¥0</strong><span>HOSTING COST</span></div>
-      <div class="stat"><strong>24/7</strong><span>ALWAYS ONLINE</span></div>
-      <div class="stat"><strong>3D</strong><span>WEBGL POWERED</span></div>
-    </div>
-
-    <footer>
-      <span class="glow">luxunxun.indo.dev</span>
-      <span>GitHub Pages · Three.js</span>
-    </footer>
-  </div>
+<section id="terminal" class="reveal"><h2><span class="no">04</span>终端</h2>
+<p class="lead">日常状态，一条命令看完。</p>
+<div class="terminal"><div class="term-head"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>luxunxun@indo: ~</span></div>
+<div class="term-body" id="termBody"></div></div></section>
 </main>
-
+<footer><span>luxunxun.indo.dev · GitHub Pages 托管</span><span><a href="https://github.com/luxunxun">GitHub</a> · <a href="https://luxunxun.infinityfreeapp.com">统计站</a></span><span>Build small. Run forever.</span></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -363,5 +301,52 @@ footer .glow{color:#9db4df;text-shadow:0 0 16px rgba(96,165,250,.45)}
   animate();
 })();
 </script>
-</body>
-</html>
+
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 滚动入场 + 技能条 + 终端触发 */
+var termStarted=false;
+function startTerm(){
+  if(termStarted)return;termStarted=true;
+  var lines=[
+    {t:"$ whoami",c:"p"},{t:"luxunxun — AI tools & free infrastructure",c:"o"},
+    {t:"$ status --all",c:"p"},
+    {t:"node        ● online   ~200ms",c:"o"},
+    {t:"stats-site  ● online   PHP 8.5",c:"o"},
+    {t:"homepage    ● online   GitHub Pages",c:"o"},
+    {t:"$ cost --monthly",c:"p"},{t:"¥0.00  (free tiers only)",c:"h"},
+    {t:"$ ./run-forever.sh",c:"p"},{t:"Build small. Run forever. ✓",c:"h"}
+  ];
+  var body=document.getElementById("termBody");
+  if(reduced){body.innerHTML=lines.map(function(l){return '<span class="'+l.c+'">'+l.t+"</span>";}).join("\n");return;}
+  var li=0;
+  function nextLine(){
+    if(li>=lines.length)return;
+    var line=lines[li++],span=document.createElement("span");
+    span.className=line.c;body.appendChild(span);
+    var ci=0,isCmd=line.t.charAt(0)==="$";
+    (function typeChar(){
+      span.textContent=line.t.slice(0,++ci);
+      if(ci<line.t.length){setTimeout(typeChar,isCmd?42:9);}
+      else{body.appendChild(document.createTextNode("\n"));setTimeout(nextLine,isCmd?260:130);}
+    })();
+  }
+  nextLine();
+}
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add("in");
+    if(e.target.id==="skills"){
+      document.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.dataset.w+"%";});
+    }
+    if(e.target.id==="terminal")startTerm();
+    io.unobserve(e.target);
+  });
+},{threshold:.18});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+})();
+</script>
+</body></html>
