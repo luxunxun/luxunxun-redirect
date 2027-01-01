@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luxunxun — Personal Page</title>
-<meta name="description" content="luxunxun — AI 工具与免费基础设施爱好者">
+<meta name="description" content="luxunxun — 独立开发者 · AI 工程与云原生架构">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#05070d;--text:#eef2ff;--muted:#94a3c4;--cyan:#22d3ee;--violet:#a78bfa;--pink:#f472b6;--mint:#6ee7c8;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.13)}
@@ -72,6 +72,18 @@ footer{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:60px 22
 footer a{color:#9db4df;text-decoration:none}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
+
+.ticker-wrap{margin-top:34px;max-width:760px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(16px);overflow:hidden;display:flex;align-items:stretch}
+.ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 16px;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.18em;color:#fff;background:linear-gradient(135deg,rgba(34,211,238,.85),rgba(167,139,250,.85))}
+.ticker-label i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+.ticker{overflow:hidden;flex:1;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker-track{display:inline-flex;gap:48px;padding-left:24px;white-space:nowrap;animation:tickerMove 55s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track a{color:#c9d6f2;text-decoration:none;font-size:13.5px}
+.ticker-track a:hover{color:var(--cyan)}
+.ticker-track a::before{content:"◆ ";color:var(--cyan);font-size:9px;vertical-align:2px}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){.ticker-label{padding:12px 10px;letter-spacing:.08em}}
 @media(max-width:760px){.cards{grid-template-columns:1fr}.skills{grid-template-columns:1fr;padding:26px}nav .links{display:none}.stats{gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
@@ -79,44 +91,45 @@ footer a{color:#9db4df;text-decoration:none}
 <nav><div class="logo">luxunxun<span>.indo.dev</span></div><div class="links"><a href="#projects">项目</a><a href="#skills">技能</a><a href="#timeline">时间线</a><a href="#terminal">终端</a><a href="https://github.com/luxunxun">GitHub</a></div></nav>
 <main>
 <section class="hero"><div id="panel">
-<div class="badge"><i></i> PERSONAL PAGE · ONLINE</div>
+<div class="badge"><i></i> INDIE DEVELOPER · AI ENGINEERING</div>
 <h1><span class="hello">你好，我是</span><span class="name">luxunxun</span></h1>
 <div class="type"><span class="prompt">&gt;</span> <span id="typed"></span><span class="cursor"></span></div>
-<p class="sub">喜欢把<b>免费的云服务器、域名和 API 额度</b>拼起来，搭成能长期跑的小东西——节点、统计站，还有这个页面本身。零成本，也能玩出工程感。</p>
-<div class="tags"><span class="tag">AI 工具</span><span class="tag">免费 VPS</span><span class="tag">自建节点</span><span class="tag">自动化</span><span class="tag">Apple + Windows</span></div>
-<div class="stats"><div class="stat"><strong>¥0</strong><span>HOSTING COST</span></div><div class="stat"><strong>24/7</strong><span>ALWAYS ONLINE</span></div><div class="stat"><strong>3D</strong><span>WEBGL POWERED</span></div></div>
+<p class="sub">专注 <b>AI Agent 工作流与云原生架构</b>，以独立开发者的方式构建长期运行的系统——从边缘节点、数据服务到这个页面本身。</p>
+<div class="tags"><span class="tag">AI Engineering</span><span class="tag">Cloud Native</span><span class="tag">Agent Workflow</span><span class="tag">Edge Network</span><span class="tag">Indie Developer</span></div>
+<div class="stats"><div class="stat"><strong>Cloud</strong><span>NATIVE STACK</span></div><div class="stat"><strong>24/7</strong><span>ALWAYS ONLINE</span></div><div class="stat"><strong>3D</strong><span>WEBGL POWERED</span></div></div>
+<div class="ticker-wrap" aria-label="AI 新闻实时滚动"><div class="ticker-label"><i></i>AI LIVE</div><div class="ticker"><div class="ticker-track" id="tickerTrack"><a href="https://news.ycombinator.com" target="_blank" rel="noopener">AI 新闻加载中…</a></div></div></div>
 <div class="scroll-hint">SCROLL ↓</div>
 </div></section>
 
 <section id="projects" class="reveal"><h2><span class="no">01</span>项目</h2>
-<p class="lead">都是零成本拼出来的长期服务：免费额度负责算力，自己负责把它们接成系统。</p>
+<p class="lead">以云原生架构整合分散资源，构建可持续运行的独立产品。</p>
 <div class="cards">
-<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🛰️</span><b>自建节点</b><small>免费沙盒上跑的个人节点，带保活与重启自恢复，长期稳定在线。</small><div class="tech"><span>Xray</span><span>Linux</span><span>Keepalive</span></div></a>
-<a class="card tilt" href="https://luxunxun.infinityfreeapp.com"><span class="arrow">↗</span><span class="icon">📊</span><b>访问统计与留言板</b><small>免费 PHP 主机 + MySQL：地区分布、访问日历、小时柱状图和留言板。</small><div class="tech"><span>PHP 8.5</span><span>MySQL</span><span>InfinityFree</span></div></a>
-<a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">🌐</span><b>免费域名主页</b><small>就是你现在看的这个页面：免费域名 + GitHub Pages + Three.js 3D 背景。</small><div class="tech"><span>GitHub Pages</span><span>Three.js</span><span>SSL</span></div></a>
+<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🛰️</span><b>边缘节点网络</b><small>云原生边缘节点，具备保活、健康检查与故障自恢复能力。</small><div class="tech"><span>Xray</span><span>Linux</span><span>Keepalive</span></div></a>
+<a class="card tilt" href="https://luxunxun.infinityfreeapp.com"><span class="arrow">↗</span><span class="icon">📊</span><b>数据洞察平台</b><small>实时访问分析：地域分布、时序日历、小时级趋势与互动留言。</small><div class="tech"><span>PHP 8.5</span><span>MySQL</span><span>InfinityFree</span></div></a>
+<a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">🌐</span><b>个人主页</b><small>独立开发者主页：GitHub Pages 边缘托管 + Three.js WebGL 3D 渲染。</small><div class="tech"><span>GitHub Pages</span><span>Three.js</span><span>SSL</span></div></a>
 </div></section>
 
 <section id="skills" class="reveal"><h2><span class="no">02</span>技能</h2>
-<p class="lead">折腾出来的能力树，点数全靠实战。</p>
+<p class="lead">核心技术栈，源于真实系统的持续交付。</p>
 <div class="skills" id="skillBox">
-<div class="skill"><div class="row"><span>AI 工具与 Agent 工作流</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
-<div class="skill"><div class="row"><span>免费云资源挖掘</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
-<div class="skill"><div class="row"><span>Linux / 节点运维</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
-<div class="skill"><div class="row"><span>Web 开发</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
-<div class="skill"><div class="row"><span>自动化脚本</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
-<div class="skill"><div class="row"><span>跨平台折腾 Apple + Windows</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+<div class="skill"><div class="row"><span>AI 工程与 Agent 工作流</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
+<div class="skill"><div class="row"><span>云原生架构与资源编排</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+<div class="skill"><div class="row"><span>Linux / 边缘节点运维</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+<div class="skill"><div class="row"><span>全栈 Web 开发</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+<div class="skill"><div class="row"><span>自动化与 DevOps</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+<div class="skill"><div class="row"><span>跨平台生态 Apple + Windows</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
 </div></section>
 
 <section id="timeline" class="reveal"><h2><span class="no">03</span>时间线</h2>
-<p class="lead">从一台免费沙盒开始，一点点把基础设施攒齐。</p>
+<p class="lead">从边缘节点出发，逐步构建完整的云原生基础设施。</p>
 <div class="timeline">
-<div class="tl"><time>2026-12</time><b>自建节点上线</b><p>免费沙盒部署节点，配上保活任务和重启自恢复，延迟约 200ms，开始长期使用。</p></div>
-<div class="tl"><time>2026-12</time><b>访问统计站</b><p>领到免费 PHP 主机，搭了带地区统计、访问日历和留言板的小站，PHP 拉到最高版本。</p></div>
-<div class="tl"><time>2027-01</time><b>免费域名与 3D 主页</b><p>领到 luxunxun.indo.dev，指向 GitHub Pages，做了这个带 Three.js 粒子星云的个人主页。</p></div>
+<div class="tl"><time>2026-12</time><b>边缘节点网络上线</b><p>云原生部署边缘节点，集成保活与自恢复机制，延迟约 200ms。</p></div>
+<div class="tl"><time>2026-12</time><b>数据洞察平台上线</b><p>基于 PHP 8.5 与 MySQL 构建访问分析系统，支持地域与时序洞察。</p></div>
+<div class="tl"><time>2027-01</time><b>独立品牌与 3D 主页</b><p>luxunxun.indo.dev 上线，GitHub Pages 边缘托管，Three.js 粒子星云渲染。</p></div>
 </div></section>
 
 <section id="terminal" class="reveal"><h2><span class="no">04</span>终端</h2>
-<p class="lead">日常状态，一条命令看完。</p>
+<p class="lead">系统状态，一条命令尽览。</p>
 <div class="terminal"><div class="term-head"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>luxunxun@indo: ~</span></div>
 <div class="term-body" id="termBody"></div></div></section>
 </main>
@@ -129,9 +142,9 @@ footer a{color:#9db4df;text-decoration:none}
 
   /* ---------- 打字机 ---------- */
   var roles = [
-    "AI 工具与免费基础设施爱好者",
-    "把免费额度拼成长期服务",
-    "自建节点 · 自动化 · 薅羊毛",
+    "独立开发者 · AI 工程与云原生架构",
+    "AI 工程 · AI Engineering",
+    "边缘节点网络 · 自动化 · 云原生",
     "Build small. Run forever."
   ];
   var typed = document.getElementById("typed");
@@ -311,12 +324,12 @@ var termStarted=false;
 function startTerm(){
   if(termStarted)return;termStarted=true;
   var lines=[
-    {t:"$ whoami",c:"p"},{t:"luxunxun — AI tools & free infrastructure",c:"o"},
+    {t:"$ whoami",c:"p"},{t:"luxunxun — Indie Developer / AI Engineering",c:"o"},
     {t:"$ status --all",c:"p"},
     {t:"node        ● online   ~200ms",c:"o"},
     {t:"stats-site  ● online   PHP 8.5",c:"o"},
     {t:"homepage    ● online   GitHub Pages",c:"o"},
-    {t:"$ cost --monthly",c:"p"},{t:"¥0.00  (free tiers only)",c:"h"},
+    {t:"$ stack --summary",c:"p"},{t:"AI · Cloud Native · Edge · Automation",c:"h"},
     {t:"$ ./run-forever.sh",c:"p"},{t:"Build small. Run forever. ✓",c:"h"}
   ];
   var body=document.getElementById("termBody");
@@ -347,6 +360,37 @@ var io=new IntersectionObserver(function(entries){
   });
 },{threshold:.18});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var track=document.getElementById("tickerTrack");
+var fallback=[
+ {title:"AI Agent 工作流正在重塑独立开发者的生产力",url:"https://news.ycombinator.com"},
+ {title:"云原生架构：边缘计算与 Serverless 持续演进",url:"https://news.ycombinator.com"},
+ {title:"大模型应用工程化：从 Prompt 到 Agent 系统",url:"https://news.ycombinator.com"},
+ {title:"WebGL 与 Three.js 让个人主页进入 3D 时代",url:"https://news.ycombinator.com"}
+];
+function render(items){
+  var html=items.map(function(it){
+    var t=String(it.title||"").replace(/[<>&"]/g,function(c){return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c];});
+    var u=/^https?:\/\//.test(it.url||"")?it.url:"https://news.ycombinator.com/item?id="+encodeURIComponent(it.objectID||"");
+    return '<a href="'+u.replace(/"/g,"%22")+'" target="_blank" rel="noopener">'+t+"</a>";
+  }).join("");
+  track.innerHTML=html+html; /* 双份实现无缝滚动 */
+  var secs=Math.max(35,items.length*7);
+  track.style.animationDuration=secs+"s";
+}
+render(fallback);
+fetch("https://hn.algolia.com/api/v1/search?query=AI&tags=story&hitsPerPage=12")
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(function(d){
+   var hits=(d.hits||[]).filter(function(h){return h.title;}).slice(0,12);
+   if(hits.length)render(hits);
+ })
+ .catch(function(){/* 保留静态兜底 */});
 })();
 </script>
 </body></html>
