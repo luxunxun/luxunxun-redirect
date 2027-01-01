@@ -97,6 +97,21 @@ footer a{color:#9db4df;text-decoration:none}
 .story h4{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;color:var(--cyan);margin-bottom:7px}
 .story p{color:var(--muted);font-size:13.5px;line-height:1.75}
 @media(max-width:760px){.qa{grid-template-columns:1fr}.qa .card:first-child{grid-column:span 1}.story .grid{grid-template-columns:1fr 1fr}.manifest{padding:30px 22px}}
+@media(max-width:760px){
+ main{padding:0 16px} section{padding:64px 0 18px}
+ nav{padding:12px 16px} nav .logo{font-size:14px}
+ .hero{min-height:auto;padding-top:104px;padding-bottom:8px}
+ h1{font-size:clamp(44px,15vw,64px)} .sub{font-size:15px;line-height:1.75}
+ .type{font-size:15px;min-height:48px}
+ .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px 10px}.stat strong{font-size:16px}.stat span{font-size:10px}
+ .cards,.qa{grid-template-columns:1fr;gap:12px}.card{padding:20px}
+ .skills{padding:22px 18px;gap:18px}.story{padding:22px 18px}.story .grid{grid-template-columns:1fr;gap:12px}
+ .manifest{padding:28px 18px}.timeline{padding-left:24px;margin-left:4px}.tl::before{left:-32px}
+ .ticker-wrap{max-width:100%}.term-body{font-size:12.5px;padding:16px;min-height:200px}
+ footer{padding:44px 16px 36px;flex-direction:column;gap:10px}
+ h2{font-size:28px}.lead{margin-bottom:24px}
+}
+@media(max-width:400px){.stats{grid-template-columns:1fr 1fr}.badge{font-size:10px;letter-spacing:.14em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <canvas id="scene" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div>
@@ -106,9 +121,9 @@ footer a{color:#9db4df;text-decoration:none}
 <div class="badge"><i></i> INDIE DEVELOPER · AI ENGINEERING</div>
 <h1><span class="hello">你好，我是</span><span class="name">luxunxun</span></h1>
 <div class="type"><span class="prompt">&gt;</span> <span id="typed"></span><span class="cursor"></span></div>
-<p class="sub">专注 <b>AI Agent 工作流与云原生架构</b>，以独立开发者的方式构建长期运行的系统——从边缘节点、数据服务到这个页面本身。</p>
-<div class="tags"><span class="tag">AI Engineering</span><span class="tag">Cloud Native</span><span class="tag">Agent Workflow</span><span class="tag">Edge Network</span><span class="tag">Indie Developer</span></div>
-<div class="stats"><div class="stat"><strong>Cloud</strong><span>NATIVE STACK</span></div><div class="stat"><strong>24/7</strong><span>ALWAYS ONLINE</span></div><div class="stat"><strong>3D</strong><span>WEBGL POWERED</span></div></div>
+<p class="sub">从 <b>Windows/.NET 工控</b> 到 <b>AI Agent 工程</b>：342 个 Star、59 个仓库的长期积累，专注 LLM 工具链、多智能体工作流与自托管基础设施。</p>
+<div class="tags"><span class="tag">AI Agent</span><span class="tag">Claude Code / MCP</span><span class="tag">LLM Toolchain</span><span class="tag">C# / .NET</span><span class="tag">OPC / PLC</span><span class="tag">NAS / Self-hosted</span></div>
+<div class="stats"><div class="stat"><strong>342</strong><span>GITHUB STARS</span></div><div class="stat"><strong>59</strong><span>REPOSITORIES</span></div><div class="stat"><strong>2014→</strong><span>ENGINEERING</span></div></div>
 <div class="ticker-wrap" aria-label="AI 新闻实时滚动"><div class="ticker-label"><i></i>AI LIVE</div><div class="ticker"><div class="ticker-track" id="tickerTrack"><a href="https://news.ycombinator.com" target="_blank" rel="noopener">AI 新闻加载中…</a></div></div></div>
 <div class="scroll-hint">SCROLL ↓</div>
 </div></section>
@@ -126,12 +141,12 @@ footer a{color:#9db4df;text-decoration:none}
 <section id="projects" class="reveal"><h2><span class="no">02</span>项目</h2>
 <p class="lead">以云原生架构整合分散资源，构建可持续运行的独立产品。</p>
 <div class="cards">
-<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🛰️</span><b>边缘节点网络</b><small>云原生边缘节点，具备保活、健康检查与故障自恢复能力。</small><div class="tech"><span>Xray</span><span>Linux</span><span>Keepalive</span></div></a>
-<a class="card tilt" href="https://luxunxun.infinityfreeapp.com"><span class="arrow">↗</span><span class="icon">📊</span><b>数据洞察平台</b><small>实时访问分析：地域分布、时序日历、小时级趋势与互动留言。</small><div class="tech"><span>PHP 8.5</span><span>MySQL</span><span>InfinityFree</span></div></a>
-<a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">🌐</span><b>个人主页</b><small>独立开发者主页：GitHub Pages 边缘托管 + Three.js WebGL 3D 渲染。</small><div class="tech"><span>GitHub Pages</span><span>Three.js</span><span>SSL</span></div></a>
-<a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">📰</span><b>AI 新闻聚合</b><small>实时聚合全球 AI 动态，滚动资讯流与热点追踪，信息先人一步。</small><div class="tech"><span>API</span><span>Realtime</span><span>Aggregation</span></div></a>
+<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🛰️</span><b>AI Agent 工具链</b><small>Claude Code、MCP 与多智能体协作的工具链实践与工作流编排。</small><div class="tech"><span>Claude Code</span><span>MCP</span><span>Multi-Agent</span></div></a>
+<a class="card tilt" href="https://luxunxun.infinityfreeapp.com"><span class="arrow">↗</span><span class="icon">📊</span><b>视频创作管线</b><small>AI 辅助剪辑与后期自动化：字幕、粗剪、横竖屏转换一条龙。</small><div class="tech"><span>FFmpeg</span><span>AI Editing</span><span>Automation</span></div></a>
+<a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">🌐</span><b>工业控制系统</b><small>C#/.NET 上位机与 OPC/PLC 通信，产线数据采集与监控。</small><div class="tech"><span>C#</span><span>.NET</span><span>OPC/PLC</span></div></a>
+<a class="card tilt" href="https://luxunxun.indo.dev"><span class="arrow">↗</span><span class="icon">📰</span><b>NAS 与自托管</b><small>家庭服务器与自托管服务集群，数据主权握在自己手里。</small><div class="tech"><span>NAS</span><span>Docker</span><span>Self-hosted</span></div></a>
 <a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">🤖</span><b>自动化运维系统</b><small>定时巡检、健康检查、故障自愈与日报汇总，系统自己照顾自己。</small><div class="tech"><span>Cron</span><span>Agent</span><span>Self-healing</span></div></a>
-<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">📈</span><b>金融自学系统</b><small>每日结构化研习金融体系，从定价套利到 SEC 文件，沉淀可复用清单。</small><div class="tech"><span>Research</span><span>Daily</span><span>Checklist</span></div></a>
+<a class="card tilt" href="https://github.com/luxunxun"><span class="arrow">↗</span><span class="icon">📈</span><b>数据洞察平台</b><small>实时访问分析：地域分布、时序日历、小时级趋势与互动留言。</small><div class="tech"><span>PHP 8.5</span><span>MySQL</span><span>Analytics</span></div></a>
 </div></section>
 
 <section id="edge" class="reveal"><h2><span class="no">03</span>竞争力</h2>
@@ -140,18 +155,18 @@ footer a{color:#9db4df;text-decoration:none}
 <section id="skills" class="reveal"><h2><span class="no">04</span>技能</h2>
 <p class="lead">核心技术栈，源于真实系统的持续交付。</p>
 <div class="skills" id="skillBox">
-<div class="skill"><div class="row"><span>AI 工程与 Agent 工作流</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
-<div class="skill"><div class="row"><span>云原生架构与资源编排</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
-<div class="skill"><div class="row"><span>Linux / 边缘节点运维</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
-<div class="skill"><div class="row"><span>全栈 Web 开发</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
-<div class="skill"><div class="row"><span>自动化与 DevOps</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
-<div class="skill"><div class="row"><span>跨平台生态 Apple + Windows</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+<div class="skill"><div class="row"><span>AI Agent / LLM 工具链</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
+<div class="skill"><div class="row"><span>Claude Code / MCP / 多智能体</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+<div class="skill"><div class="row"><span>C# / .NET / Windows 工控</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+<div class="skill"><div class="row"><span>OPC / PLC 工业通信</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+<div class="skill"><div class="row"><span>NAS / 自托管 / Docker</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+<div class="skill"><div class="row"><span>视频创作与 AI 后期</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
 </div></section>
 
 <section id="stories" class="reveal"><h2><span class="no">05</span>故事</h2>
 <p class="lead">三个可以坐下来慢慢讲的项目故事。</p>
 <div class="star">
-<div class="story"><b>🛰️ 从零搭建边缘节点网络</b><div class="grid"><div><h4>SITUATION</h4><p>需要一条稳定、低延迟的个人网络通道。</p></div><div><h4>TASK</h4><p>独立完成选型、部署与长期运维。</p></div><div><h4>ACTION</h4><p>云原生部署节点，配保活、日志治理与重启自恢复。</p></div><div><h4>RESULT</h4><p>延迟约 200ms，长期稳定在线，近乎零维护。</p></div></div></div>
+<div class="story"><b>🏭 从工控产线到 AI Agent</b><div class="grid"><div><h4>SITUATION</h4><p>十年工控经验，面对 AI 浪潮如何转身。</p></div><div><h4>TASK</h4><p>把工业级的可靠性思维带进 AI 工程。</p></div><div><h4>ACTION</h4><p>系统化研习 LLM 工具链，59 个仓库沉淀实践。</p></div><div><h4>RESULT</h4><p>形成工控严谨性 × AI 敏捷性的独特组合。</p></div></div></div>
 <div class="story"><b>📊 数据洞察平台的时区之战</b><div class="grid"><div><h4>SITUATION</h4><p>访问日历新的一天无法点击，用户先于我发现。</p></div><div><h4>TASK</h4><p>定位并修复跨时区日期不一致。</p></div><div><h4>ACTION</h4><p>排查发现应用层与数据库层时区不一致，统一到同一时区并验证上线。</p></div><div><h4>RESULT</h4><p>日历恢复正常，沉淀了「时区全链路一致」的检查清单。</p></div></div></div>
 <div class="story"><b>🌐 一天建成个人品牌站</b><div class="grid"><div><h4>SITUATION</h4><p>想拥有一个属于自己的独立域名与主页。</p></div><div><h4>TASK</h4><p>域名、托管、SSL、3D 视觉一次到位。</p></div><div><h4>ACTION</h4><p>注册域名、配置 DNS、GitHub Pages 边缘托管、Three.js 粒子星云与 AI 新闻流。</p></div><div><h4>RESULT</h4><p>luxunxun.indo.dev 上线，成为个人品牌的数字名片。</p></div></div></div>
 </div></section>
@@ -159,6 +174,8 @@ footer a{color:#9db4df;text-decoration:none}
 <section id="timeline" class="reveal"><h2><span class="no">06</span>时间线</h2>
 <p class="lead">从边缘节点出发，逐步构建完整的云原生基础设施。</p>
 <div class="timeline">
+<div class="tl"><time>2014</time><b>C# 工控起步</b><p>Windows/.NET 上位机开发，OPC/PLC 通信与产线数据采集，工程严谨性从这里来。</p></div>
+<div class="tl"><time>2025</time><b>全面转向 AI</b><p>深入 LLM 工具链：Claude Code、MCP 协议与多智能体工作流，342 Star 的技术雷达持续更新。</p></div>
 <div class="tl"><time>2026-12</time><b>边缘节点网络上线</b><p>云原生部署边缘节点，集成保活与自恢复机制，延迟约 200ms。</p></div>
 <div class="tl"><time>2026-12</time><b>数据洞察平台上线</b><p>基于 PHP 8.5 与 MySQL 构建访问分析系统，支持地域与时序洞察。</p></div>
 <div class="tl"><time>2027-01</time><b>独立品牌与 3D 主页</b><p>luxunxun.indo.dev 上线，GitHub Pages 边缘托管，Three.js 粒子星云渲染。</p></div>
@@ -443,7 +460,7 @@ fetch("https://hn.algolia.com/api/v1/search?query=AI&tags=story&hitsPerPage=12")
 var T=[
 ["nav .links a",0,"About"],["nav .links a",1,"Projects"],["nav .links a",2,"Stories"],["nav .links a",3,"Skills"],["nav .links a",4,"Timeline"],["nav .links a",5,"Terminal"],
 [".hello",0,"Hi, I'm"],
-[".sub",0,"I build <b>AI agent workflows and cloud-native systems</b> as an indie developer — long-running infrastructure from edge nodes and data services to this very page."],
+[".sub",0,"From <b>Windows/.NET industrial control</b> to <b>AI agent engineering</b>: 342 stars and 59 repositories of accumulated practice in LLM toolchains, multi-agent workflows and self-hosted infrastructure."],
 ["#about h2",0,'<span class="no">01</span>Five Questions'],["#about .lead",0,"A personal homepage should first answer five questions."],
 [".qa .card b",0,"Who I Am"],[".qa .card small",0,"luxunxun, indie developer. Focused on AI engineering and cloud-native architecture. I believe small, well-built systems can run for years and keep evolving: integrate resources with engineering thinking, replace repetition with automation, and ship real systems instead of slides."],
 [".qa .card b",1,"What I'm Building"],[".qa .card small",1,"A personal cloud-native infrastructure: edge nodes, data insights, AI news aggregation and automated operations — amplified by agent workflows."],
@@ -451,26 +468,28 @@ var T=[
 [".qa .card b",3,"What I Offer"],[".qa .card small",3,"AI application delivery, cloud-native architecture, automated operations, and indie products built end-to-end from zero to one."],
 [".qa .card b",4,"What I'm Looking For"],[".qa .card small",4,"Teams and partners who believe in long-termism: turning AI capability into products that are truly usable and reliable."],
 ["#projects h2",0,'<span class="no">02</span>Projects'],["#projects .lead",0,"Integrating scattered resources with cloud-native architecture into sustainable indie products."],
-["#projects .card b",0,"Edge Node Network"],["#projects .card small",0,"Cloud-native edge nodes with keepalive, health checks and self-recovery."],
-["#projects .card b",1,"Data Insights Platform"],["#projects .card small",1,"Real-time visit analytics: regional distribution, time-series calendar, hourly trends and guestbook."],
-["#projects .card b",2,"Personal Homepage"],["#projects .card small",2,"Indie developer homepage: GitHub Pages edge hosting + Three.js WebGL 3D rendering."],
-["#projects .card b",3,"AI News Aggregation"],["#projects .card small",3,"Real-time aggregation of global AI developments with a live ticker and trend tracking."],
+["#projects .card b",0,"AI Agent Toolchain"],["#projects .card small",0,"Claude Code, MCP and multi-agent collaboration: toolchain practice and workflow orchestration."],
+["#projects .card b",1,"Video Creation Pipeline"],["#projects .card small",1,"AI-assisted editing and post-production automation: subtitles, rough cuts, aspect conversion."],
+["#projects .card b",2,"Industrial Control Systems"],["#projects .card small",2,"C#/.NET HMI and OPC/PLC communication, production-line data acquisition and monitoring."],
+["#projects .card b",3,"NAS & Self-hosting"],["#projects .card small",3,"Home server and self-hosted service cluster — data sovereignty in my own hands."],
 ["#projects .card b",4,"Automated Operations"],["#projects .card small",4,"Scheduled patrols, health checks, self-healing and daily digests — the system takes care of itself."],
-["#projects .card b",5,"Finance Self-Study System"],["#projects .card small",5,"Daily structured study of finance, from pricing arbitrage to SEC filings, distilled into reusable checklists."],
+["#projects .card b",5,"Data Insights Platform"],["#projects .card small",5,"Real-time visit analytics: regional distribution, time-series calendar, hourly trends and guestbook."],
 ["#edge h2",0,'<span class="no">03</span>Edge'],
 [".manifest p",0,'Others ship features. I ship <span style="color:var(--cyan)">systems that keep running</span>.<br>Others chase trends. I turn trends into <span style="color:var(--pink)">my own infrastructure</span>.'],
 [".manifest small",0,"Full-stack delivery × AI agent leverage × cloud-native orchestration × automated ops — one person, a round-the-clock team."],
 ["#skills h2",0,'<span class="no">04</span>Skills'],["#skills .lead",0,"Core stack, forged by continuously shipping real systems."],
-[".skill .row span:first-child",0,"AI Engineering & Agent Workflows"],[".skill .row span:first-child",1,"Cloud-Native Architecture & Orchestration"],[".skill .row span:first-child",2,"Linux / Edge Node Operations"],[".skill .row span:first-child",3,"Full-Stack Web Development"],[".skill .row span:first-child",4,"Automation & DevOps"],[".skill .row span:first-child",5,"Cross-Platform: Apple + Windows"],
+[".skill .row span:first-child",0,"AI Agents / LLM Toolchain"],[".skill .row span:first-child",1,"Claude Code / MCP / Multi-Agent"],[".skill .row span:first-child",2,"C# / .NET / Windows Industrial"],[".skill .row span:first-child",3,"OPC / PLC Industrial Comms"],[".skill .row span:first-child",4,"NAS / Self-hosted / Docker"],[".skill .row span:first-child",5,"Video Creation & AI Post"],
 ["#stories h2",0,'<span class="no">05</span>Stories'],["#stories .lead",0,"Three project stories worth sitting down for."],
-[".story > b",0,"🛰️ Building an Edge Node Network from Zero"],[".story > b",1,"📊 The Timezone War of a Data Platform"],[".story > b",2,"🌐 A Personal Brand Site in One Day"],
-[".story p",0,"Needed a stable, low-latency personal network channel."],[".story p",1,"Own selection, deployment and long-term operations, solo."],[".story p",2,"Cloud-native node deployment with keepalive, log governance and restart self-recovery."],[".story p",3,"~200ms latency, stable long-term, near-zero maintenance."],
+[".story > b",0,"🏭 From Factory Floor to AI Agents"],[".story > b",1,"📊 The Timezone War of a Data Platform"],[".story > b",2,"🌐 A Personal Brand Site in One Day"],
+[".story p",0,"A decade in industrial control — how to pivot into the AI wave."],[".story p",1,"Bring industrial-grade reliability thinking into AI engineering."],[".story p",2,"Systematic study of LLM toolchains, distilled into 59 repositories."],[".story p",3,"A rare combo: industrial rigor × AI agility."],
 [".story p",4,"The visit calendar's new day wasn't clickable — a user spotted it before I did."],[".story p",5,"Find and fix cross-timezone date inconsistency."],[".story p",6,"Traced it to app-layer vs database-layer timezone mismatch; unified them and verified live."],[".story p",7,"Calendar fixed; added an end-to-end timezone consistency checklist."],
 [".story p",8,"Wanted an independent domain and homepage of my own."],[".story p",9,"Domain, hosting, SSL and 3D visuals — all at once."],[".story p",10,"Registered the domain, configured DNS, GitHub Pages edge hosting, Three.js particle nebula and AI news feed."],[".story p",11,"luxunxun.indo.dev is live — a digital name card for a personal brand."],
 ["#timeline h2",0,'<span class="no">06</span>Timeline'],["#timeline .lead",0,"From an edge node to a complete cloud-native infrastructure, step by step."],
-[".tl b",0,"Edge Node Network Live"],[".tl p",0,"Cloud-native edge node with keepalive and self-recovery, ~200ms latency."],
-[".tl b",1,"Data Insights Platform Live"],[".tl p",1,"Visit analytics on PHP 8.5 and MySQL, with regional and time-series insights."],
-[".tl b",2,"Independent Brand & 3D Homepage"],[".tl p",2,"luxunxun.indo.dev live on GitHub Pages edge hosting with Three.js particle nebula."],
+[".tl b",0,"C# Industrial Control Beginnings"],[".tl p",0,"Windows/.NET HMI development, OPC/PLC communication and production data acquisition — where engineering rigor comes from."],
+[".tl b",1,"All-in on AI"],[".tl p",1,"Deep into LLM toolchains: Claude Code, MCP and multi-agent workflows, with a 342-star tech radar."],
+[".tl b",2,"Edge Node Network Live"],[".tl p",2,"Cloud-native edge node with keepalive and self-recovery, ~200ms latency."],
+[".tl b",3,"Data Insights Platform Live"],[".tl p",3,"Visit analytics on PHP 8.5 and MySQL, with regional and time-series insights."],
+[".tl b",4,"Independent Brand & 3D Homepage"],[".tl p",4,"luxunxun.indo.dev live on GitHub Pages edge hosting with Three.js particle nebula."],
 ["#terminal h2",0,'<span class="no">07</span>Terminal'],["#terminal .lead",0,"System status, one command away."],
 ["footer span",0,"luxunxun.indo.dev · Hosted on GitHub Pages"],["footer a",1,"Stats"]
 ];
